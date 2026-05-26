@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com; img-src 'self' data: https:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    
+    <title>ТᴇᴄʜVɪʙᴇ | التميز في عالم البرامج والألعاب</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0f19; 
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            padding-bottom: 90px; 
+        }
+
+        /* هيدر الموقع وقائمة التنقل */
+        header {
+            background-color: #111827;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #06b6d4;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #06b6d4;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav button.active, nav button:hover {
+            color: #06b6d4;
+            background-color: #1f2937;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* إدارة الصفحات */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم الكروت الاحترافية */
+        .app-card {
+            background-color: #111827;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        /* لون مميز لأيقونات قسم الألعاب */
+        .game-icon {
+            background: linear-gradient(135deg, #ec4899, #be185d) !important;
+        }
+
+        .app-title {
+            color: #ffffff;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .app-info {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* مناطق التحميل والعداد */
+        .download-zone {
+            background-color: #070a13;
+            border: 1px dashed #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .ad-placeholder {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            padding: 15px;
+            border-radius: 6px;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .action-btn {
+            background-color: #06b6d4;
+            color: #0f172a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background-color: #22d3ee;
+        }
+
+        .timer-text {
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* 💰 الإعلان الطرفي الملتصق أسفل الشاشة */
+        .sticky-footer-ad {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65px;
+            background-color: #111827;
+            border-top: 2px solid #06b6d4;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.5);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-label {
+            font-size: 10px;
+            color: #4b5563;
+            text-transform: uppercase;
+            position: absolute;
+            top: 2px;
+            right: 10px;
+        }
+
+        .ad-content {
+            font-size: 13px;
+            color: #06b6d4;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #0b0f19;
+            text-align: center;
+            padding: 20px;
+            color: #4b5563;
+            border-top: 1px solid #1f2937;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">ТᴇᴄʜVɪʙᴇ</a>
+        <nav>
+            <button class="active" onclick="switchPage('apps-page')">التطبيقات</button>
+            <button onclick="switchPage('games-page')">الألعاب</button>
+            <button onclick="switchPage('about-page')">عن المنصة</button>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <div id="apps-page" class="page active">
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">FB</div>
+                    <div>
+                        <h2 class="app-title">Falcon Browser Lite</h2>
+                        <div class="app-info">الإصدار: v1.0.2 | الحجم: 14 MB</div>
+                    </div>
+                </div>
+                <p>متصفح فائق السرعة ومخفف ومثالي للأجهزة ذات الموارد الضعيفة لمنع التشنج أثناء تصفح الإنترنت.</p>
+                <div class="download-zone">
+                    <div class="ad-placeholder"><p>إعلان مدمج عالي الكفاءة</p></div>
+                    <div id="zone-1">
+                        <button class="action-btn" onclick="startDownloadTimer('1', 'https://example.com/files/falcon.apk')">الانتقال لصفحة التحميل</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">MT</div>
+                    <div>
+                        <h2 class="app-title">MT Manager Editor</h2>
+                        <div class="app-info">الإصدار: v2.14 | الحجم: 18 MB</div>
+                    </div>
+                </div>
+                <p>أداة احترافية مخصصة لإدارة الملفات، والتعديل على الأكواد الداخلية وفحص ملفات الأنظمة بسهولة.</p>
+                <div class="download-zone">
+                    <div class="ad-placeholder"><p>إعلان مدمج عالي الكفاءة</p></div>
+                    <div id="zone-2">
+                        <button class="action-btn" onclick="startDownloadTimer('2', 'https://example.com/files/mt-manager.apk')">الانتقال لصفحة التحميل</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div id="games-page" class="page">
+            <article class="app-card">
+                <div class="app-header">
+                    <div class="app-icon game-icon">GT</div>
+                    <div>
+                        <h2 class="app-title">GTA San Andreas Ultra Compressed</h2>
+                        <div class="app-info">النوع: ألعاب | الحجم: 200 MB | الكفاءة: الأجهزة الضعيفة</div>
+                    </div>
+                </div>
+                <p>نسخة معدلة ومضغوطة جداً من اللعبة الشهيرة لتناسب العمل بسلاسة تامة وبدون لاق على الهواتف والكمبيوترات ذات المواصفات المحدودة.</p>
+                <div class="download-zone">
+                    <div class="ad-placeholder"><p>إعلان مدمج عالي الكفاءة</p></div>
+                    <div id="zone-3">
+                        <button class="action-btn" onclick="startDownloadTimer('3', 'https://example.com/files/gtasa.zip')">الانتقال لصفحة التحميل</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div id="about-page" class="page">
+            <div class="app-card">
+                <h2>حول ТᴇᴄʜVɪʙᴇ</h2>
+                <p>مساحة برمجية متكاملة مخصصة لمشاركة الأدوات، التطبيقات، وتحسين الأنظمة الضعيفة بأعلى كفاءة وأمان تام للروابط والملفات.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="sticky-footer-ad">
+        <span class="ad-label">إعلان برعاية الموقع</span>
+        <div class="ad-content">شريط إعلاني ذكي ومتنقل (Anchor Ad) بمقاس 320x50 مناسب جداً للهواتف 📈</div>
+    </div>
+
+    <footer><p>جميع الحقوق محفوظة لمنصة ТᴇᴄʜVɪʙᴇ © 2026</p></footer>
+
+    <script>
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function startDownloadTimer(zoneId, realDownloadUrl) {
+            let container = document.getElementById('zone-' + zoneId);
+            let timeLeft = 30; 
+            container.innerHTML = `<span class="timer-text">جاري تجهيز الرابط.. يرجى الانتظار ومتابعة الإعلان السفلي: ${timeLeft} ثانية</span>`;
+            
+            let downloadInterval = setInterval(function() {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(downloadInterval);
+                    container.innerHTML = `<a href="${realDownloadUrl}" class="action-btn" style="background-color: #10b981;">اضغط هنا للتحميل المباشر 🚀</a>`;
+                } else {
+                    container.innerHTML = `<span class="timer-text">جاري تجهيز الرابط.. يرجى الانتظار ومتابعة الإعلان السفلي: ${timeLeft} ثانية</span>`;
+                }
+            }, 1000);
+        }
+
+        // الحماية الخلفية البرمجية لمنع فحص السورس كود
+        document.addEventListener('contextmenu', event => event.preventDefault()); 
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+                return false; 
+            }
+        }
+    </script>
+</body>
+</html>
